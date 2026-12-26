@@ -488,6 +488,20 @@ html:not(.flow) .hero .badge{display:block!important}
 .bubble{position:absolute;left:52%;top:21.9%;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;background:radial-gradient(circle at 32% 30%,#fff 0 6%,#eaff9a 14%,#b6ff1ae0 60%,#7ed400);z-index:3}
 .bubble.pop{animation:pop .3s forwards}@keyframes pop{to{transform:translate(-50%,-50%) scale(1.35);opacity:0;border:3px dashed #d7ff3f;background:none}}
 @media (prefers-reduced-motion:reduce){.tilt,.tools figure{transition:none;transform:none!important}.bubble{display:none}}
+.cipr{position:absolute;left:52%;top:21.9%;aspect-ratio:1;border-radius:50%;background:#c8ff2e;pointer-events:none;z-index:4}
+.tlid{position:relative;z-index:5;display:block;margin:10px auto}.ajak{font-size:clamp(26px,4vw,46px)!important;line-height:1.15}.card h3.gde{font-size:14px;line-height:1.2}
+.ach li{cursor:pointer}.ach small{display:block;margin-top:8px;opacity:.6}.ach li:hover small{opacity:1;color:var(--lime)}
+.tools figure{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#aView{background:#191919;color:#fff;border:1px solid #fff3;border-radius:16px;width:min(92vw,640px);max-height:90vh}#aView::backdrop{background:#000b}
+.portrait,.card .ph{position:relative;overflow:hidden;background:#0e0e0e!important;isolation:isolate}
+.petir{position:absolute;inset:0;width:100%;height:100%;z-index:0;fill:#c8ff2e}
+.petir path{transform-box:fill-box;transform-origin:center;animation:serpih 2.4s ease-in-out infinite alternate}
+@keyframes serpih{0%{transform:translate(0,6px) rotate(-7deg) scale(.9);opacity:.65}45%{opacity:1}55%{opacity:.35}100%{transform:translate(0,-8px) rotate(9deg) scale(1.15);opacity:1}}
+.hidup{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform-origin:50% 100%;animation:napas 4s ease-in-out infinite}
+@keyframes napas{50%{transform:scale(1.025) rotate(.7deg)}}
+.tiup{position:absolute;z-index:2;width:22%;aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle at 32% 30%,#fff 0 6%,#eaff9a 14%,#b6ff1ae0 60%,#7ed400);animation:tiup 6s ease-in-out infinite}
+@keyframes tiup{0%,25%{transform:translate(-50%,-50%) scale(0);opacity:1}55%{transform:translate(-50%,-50%) scale(.75,.68)}63%{transform:translate(-50%,-50%) scale(.82,.9)}78%{transform:translate(-50%,-50%) scale(1.05,.96);opacity:1}84%{transform:translate(-50%,-50%) scale(1.55);opacity:0}100%{transform:translate(-50%,-50%) scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.petir path,.hidup,.tiup{animation:none}}
 </style>
 </head>
 <body>
@@ -519,11 +533,12 @@ html:not(.flow) .hero .badge{display:block!important}
   <div class="badge" id="badge">
     <img alt="" data-src="badge">
     <div class="card">
-      <h3>STUDENT<br>CARD</h3><span class="yr">2026</span>
+      <h3 class="gde">GRAPHIC DESIGNER<br>ENTHUSIAST</h3><span class="yr">2026</span>
       <div class="prole">MAHASISWA // PENDIDIKAN FISIKA</div>
       <div class="ph" data-bg="face"></div>
       <div class="row"><span>NAME</span><b>WAHYU W.J.M.</b></div>
-      <div class="row"><span>FOCUS</span><b>PEND. FISIKA</b></div>
+      <div class="row"><span>BIDANG</span><b>GRAPHIC DESIGN</b></div>
+      <div class="row"><span>HOBI</span><b>OLAHRAGA</b></div>
       <div class="row"><span>KAMPUS</span><b>UIN RADEN INTAN</b></div>
       <div class="row"><span>SEMESTER</span><b>5</b></div>
     </div>
@@ -574,7 +589,9 @@ html:not(.flow) .hero .badge{display:block!important}
       <p class="lede">Graphic designer yang memiliki ketertarikan pada komunikasi visual, kreativitas, teknologi, dan pengembangan media pembelajaran. Senang mengeksplorasi ide dan mengubahnya menjadi karya visual yang kreatif dan komunikatif.</p>
       <dl class="facts">
         <div><dt>Nama</dt><dd>Wahyu Widodo Jayamukti</dd></div>
-        <div><dt>Peran</dt><dd>Graphic Designer &amp; Visual Creative</dd></div>
+        <div><dt>Bidang</dt><dd>Graphic Design</dd></div>
+        <div><dt>Status</dt><dd>Mahasiswa Pendidikan Fisika</dd></div>
+        <div><dt>Hobi</dt><dd>Olahraga ⚡</dd></div>
         <div><dt>Fakultas</dt><dd>Tarbiyah dan Keguruan</dd></div>
         <div><dt>Program studi</dt><dd>Pendidikan Fisika</dd></div>
         <div><dt>Kampus</dt><dd>UIN Raden Intan Lampung</dd></div>
@@ -590,14 +607,16 @@ html:not(.flow) .hero .badge{display:block!important}
   </div>
 <div class="xs">
  <h3>Skills &amp; Expertise</h3><ul class="chips"><li>Graphic Design</li><li>Visual Communication</li><li>UI/UX Design</li><li>Educational Media Development</li><li>Creative Design</li></ul>
- <h3>Design Tools</h3><div class="tools"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDAxZTM2IiBkPSJNMjIuNjY3IDEuNmg4Mi42NjZDMTE3Ljg2NyAxLjYgMTI4IDExLjczMyAxMjggMjQuMjY3djc5LjQ2NmMwIDEyLjUzNC0xMC4xMzMgMjIuNjY3LTIyLjY2NyAyMi42NjdIMjIuNjY3QzEwLjEzMyAxMjYuNCAwIDExNi4yNjcgMCAxMDMuNzMzVjI0LjI2N0MwIDExLjczMyAxMC4xMzMgMS42IDIyLjY2NyAxLjZaIi8+PHBhdGggZmlsbD0iIzMxYThmZiIgZD0iTTQ1Ljg2NyAzMy4zMzNjLTEuNiAwLTMuMiAwLTQuODUzLjA1NC0xLjY1NC4wNTMtMy4yMDEuMDUzLTQuNjQxLjEwNy0xLjQ0LjA1My0yLjc3My4wNTMtNC4wNTMuMTA2LTEuMjI3LjA1My0yLjA4LjA1My0yLjk4Ny4wNTMtLjM3MyAwLS41MzMuMjEzLS41MzMuNTg3djU0Ljg4YzAgLjQ4LjIxMy42OTQuNjQuNjk0aDEwLjM0N2MuMzczLS4wNTQuNjQtLjM3NC41ODYtLjc0N3YtMTcuMTJjMS4wMTMgMCAxLjc2IDAgMi4yOTQuMDUzLjUzMy4wNTMgMS4zODYuMDUzIDIuNjY2LjA1MyA0LjM3NCAwIDguMzc0LS40OCAxMi0xLjgxMyAzLjQ2Ny0xLjI4IDYuNDU0LTMuNTIgOC41ODctNi41MDcgMi4xMzMtMi45ODYgMy4yLTYuNzczIDMuMi0xMS4zNiAwLTIuNC0uNDI2LTQuNjkzLTEuMjI2LTYuOTMzQTE2Ljk4IDE2Ljk4IDAgMCAwIDY0IDM5LjM2YTE5LjA0OSAxOS4wNDkgMCAwIDAtNy4xNDctNC4zNzRjLTIuOTg3LTEuMTItNi42MTMtMS42NTMtMTAuOTg2LTEuNjUzWm0xLjE5IDEwLjUwNWMxLjkuMDM2IDMuNzUuMzY4IDUuNDc2IDEuMDY4IDEuNTQ3LjU4NyAyLjgyNyAxLjY1NCAzLjczNCAzLjA0YTguNzc5IDguNzc5IDAgMCAxIDEuMjI3IDQuNzQ4YzAgMi4zNDYtLjUzNCA0LjE2LTEuNjU0IDUuNDkzLTEuMTc0IDEuMzMzLTIuNjY3IDIuMzQ3LTQuMzczIDIuODI3LTEuOTc0LjY0LTQuMDU0Ljk1OS02LjEzNC45NTloLTIuODI3Yy0uNjQgMC0xLjMzMi0uMDUzLTIuMDc5LS4xMDZ2LTE3LjkyYy4zNzMtLjA1NCAxLjEyLS4xMDcgMi4xODctLjA1MyAxLjAxMy0uMDU0IDIuMjM5LS4wNTQgMy42MjYtLjA1NC4yNzMtLjAwNy41NDYtLjAwOC44MTctLjAwMnptNDQuNzMgMi43MjNjLTMuNzg3IDAtNi45MzQuNTg2LTkuNDQgMS44NjYtMi4yOTMgMS4wNjctNC4yNjcgMi43NzMtNS42IDQuOTA2LTEuMTczIDEuOTc0LTEuODE0IDQuMTYtMS44MTQgNi40NTRhMTEuNDQ3IDExLjQ0NyAwIDAgMCAxLjIyNyA1LjQ0IDEzLjgwOSAxMy44MDkgMCAwIDAgNC4wNTQgNC41MzMgMzIuNjI5IDMyLjYyOSAwIDAgMCA3LjU3MyAzLjg0YzIuNjEzIDEuMDEzIDQuMzczIDEuODEzIDUuMjI3IDIuNTA2Ljg1My42OTQgMS4yOCAxLjM4NyAxLjI4IDIuMTM0IDAgLjk2LS41ODcgMS44NjctMS40NCAyLjI0LS45Ni40OC0yLjQuNzQ3LTQuNDI3Ljc0Ny0yLjEzMyAwLTQuMjY3LS4yNjctNi4yOTQtLjhhMjIuODM0IDIyLjgzNCAwIDAgMS02LjYxMy0yLjYxM2MtLjE2LS4xMDctLjMyLS4xNi0uNDgtLjA1My0uMTYuMTA2LS4yMTMuMzE5LS4yMTMuNDc5djkuMjhjLS4wNTMuNDI3LjIxMy44LjU4NyAxLjAxM2EyMS40OSAyMS40OSAwIDAgMCA1LjQ0IDEuNzA3YzIuNC40OCA0Ljc5OS42OTMgNy4yNTIuNjkzIDMuODQgMCA3LjA0MS0uNTg2IDkuNjU0LTEuNzA2IDIuNC0uOTYgNC40OC0yLjYxMyA1Ljk3My00Ljc0N2ExMi40MSAxMi40MSAwIDAgMCAyLjA4LTcuMDkzIDExLjUxMiAxMS41MTIgMCAwIDAtMS4yMjYtNS40OTNjLTEuMDE0LTEuODE0LTIuNDU0LTMuMzA3LTQuMjE0LTQuNDI3YTM4LjYyNSAzOC42MjUgMCAwIDAtOC4yMTMtMy44OTQgNDguNzg0IDQ4Ljc4NCAwIDAgMS0zLjc4Ny0xLjc2Yy0uNjkzLS4zNzMtMS4zMzMtLjg1My0xLjgxMy0xLjQ0LS4zMi0uNDI3LS41MzMtLjkwNi0uNTMzLTEuMzg2IDAtLjQ4LjE2LTEuMDEzLjQyNi0xLjQ0LjM3NC0uNTMzLjk2LS45MDcgMS42NTMtMS4wNjcgMS4wMTQtLjI2NiAyLjEzNC0uNDI3IDMuMi0uMzc0IDIuMDI3IDAgNCAuMjY3IDUuOTc0LjY5NCAxLjgxNC4zNzMgMy41Mi45NiA1LjEyIDEuODE0LjIxMy4xMDYuNDguMTA2Ljk2IDBhLjY1Ni42NTYgMCAwIDAgLjI2Ny0uNTM0di04LjY5M2MwLS4yMTQtLjA1NC0uNDI3LS4xMDctLjY0LS4xMDctLjIxMy0uMzItLjQyNy0uNTMzLS40OEExOC43NjIgMTguNzYyIDAgMCAwIDk4LjQgNDcuMDRhNDUuOTggNDUuOTggMCAwIDAtNi42MTMtLjQ4eiIvPjwvc3ZnPgo=" alt="Logo Adobe Photoshop"><figcaption>Adobe Photoshop</figcaption></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMUI3MkJFIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QWZmaW5pdHkgRGVzaWduZXI8L3RpdGxlPjxwYXRoIGQ9Ik0xMC40NCAwTDAgMTguMDgzdjUuMTk3YS43Mi43MiAwIDAwLjcxMy43MmgxMC4wMjNMNS43IDE1LjI3NyAxNC41MiAwem01LjE2IDBsLTQuODYgOC40MTggMy43MTggNi40MzlIMjRWLjcxOEEuNzIuNzIgMCAwMDIzLjI4IDB6bS01LjQgOS4zNTNsLTIuMDY0IDMuNTc1YTEuMjg5IDEuMjg5IDAgMDAwIDEuMjg4Yy4yMy40LjY1Ni42NCAxLjExNy42NGg0LjEyNXptLTMuMTIyIDYuNDRMMTEuODE2IDI0aDExLjQ3MWEuNzIuNzIgMCAwMC43MTMtLjcxOHYtNy40OVoiLz48L3N2Zz4=" alt="Logo Affinity Designer"><figcaption>Affinity Designer</figcaption></figure></div>
- <h3>Achievements</h3><ul class="ach"><li class="tilt"><b>Juara 1</b><span>Begawi Taekwondo</span></li><li class="tilt"><b>Juara 2</b><span>Gubernur Cup</span></li><li class="tilt"><b>Juara 2</b><span>Kejati Lampung</span></li><li class="tilt"><b>Juara 3</b><span>PBTI International Ksatria Taekwondo Series 2026</span></li><li class="tilt"><b>Duta Atribut Berbakat</b><span>Gen C UIN Raden Intan Lampung 2025</span></li></ul>
+ <h3>Design Tools</h3><div class="tools"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDAxZTM2IiBkPSJNMjIuNjY3IDEuNmg4Mi42NjZDMTE3Ljg2NyAxLjYgMTI4IDExLjczMyAxMjggMjQuMjY3djc5LjQ2NmMwIDEyLjUzNC0xMC4xMzMgMjIuNjY3LTIyLjY2NyAyMi42NjdIMjIuNjY3QzEwLjEzMyAxMjYuNCAwIDExNi4yNjcgMCAxMDMuNzMzVjI0LjI2N0MwIDExLjczMyAxMC4xMzMgMS42IDIyLjY2NyAxLjZaIi8+PHBhdGggZmlsbD0iIzMxYThmZiIgZD0iTTQ1Ljg2NyAzMy4zMzNjLTEuNiAwLTMuMiAwLTQuODUzLjA1NC0xLjY1NC4wNTMtMy4yMDEuMDUzLTQuNjQxLjEwNy0xLjQ0LjA1My0yLjc3My4wNTMtNC4wNTMuMTA2LTEuMjI3LjA1My0yLjA4LjA1My0yLjk4Ny4wNTMtLjM3MyAwLS41MzMuMjEzLS41MzMuNTg3djU0Ljg4YzAgLjQ4LjIxMy42OTQuNjQuNjk0aDEwLjM0N2MuMzczLS4wNTQuNjQtLjM3NC41ODYtLjc0N3YtMTcuMTJjMS4wMTMgMCAxLjc2IDAgMi4yOTQuMDUzLjUzMy4wNTMgMS4zODYuMDUzIDIuNjY2LjA1MyA0LjM3NCAwIDguMzc0LS40OCAxMi0xLjgxMyAzLjQ2Ny0xLjI4IDYuNDU0LTMuNTIgOC41ODctNi41MDcgMi4xMzMtMi45ODYgMy4yLTYuNzczIDMuMi0xMS4zNiAwLTIuNC0uNDI2LTQuNjkzLTEuMjI2LTYuOTMzQTE2Ljk4IDE2Ljk4IDAgMCAwIDY0IDM5LjM2YTE5LjA0OSAxOS4wNDkgMCAwIDAtNy4xNDctNC4zNzRjLTIuOTg3LTEuMTItNi42MTMtMS42NTMtMTAuOTg2LTEuNjUzWm0xLjE5IDEwLjUwNWMxLjkuMDM2IDMuNzUuMzY4IDUuNDc2IDEuMDY4IDEuNTQ3LjU4NyAyLjgyNyAxLjY1NCAzLjczNCAzLjA0YTguNzc5IDguNzc5IDAgMCAxIDEuMjI3IDQuNzQ4YzAgMi4zNDYtLjUzNCA0LjE2LTEuNjU0IDUuNDkzLTEuMTc0IDEuMzMzLTIuNjY3IDIuMzQ3LTQuMzczIDIuODI3LTEuOTc0LjY0LTQuMDU0Ljk1OS02LjEzNC45NTloLTIuODI3Yy0uNjQgMC0xLjMzMi0uMDUzLTIuMDc5LS4xMDZ2LTE3LjkyYy4zNzMtLjA1NCAxLjEyLS4xMDcgMi4xODctLjA1MyAxLjAxMy0uMDU0IDIuMjM5LS4wNTQgMy42MjYtLjA1NC4yNzMtLjAwNy41NDYtLjAwOC44MTctLjAwMnptNDQuNzMgMi43MjNjLTMuNzg3IDAtNi45MzQuNTg2LTkuNDQgMS44NjYtMi4yOTMgMS4wNjctNC4yNjcgMi43NzMtNS42IDQuOTA2LTEuMTczIDEuOTc0LTEuODE0IDQuMTYtMS44MTQgNi40NTRhMTEuNDQ3IDExLjQ0NyAwIDAgMCAxLjIyNyA1LjQ0IDEzLjgwOSAxMy44MDkgMCAwIDAgNC4wNTQgNC41MzMgMzIuNjI5IDMyLjYyOSAwIDAgMCA3LjU3MyAzLjg0YzIuNjEzIDEuMDEzIDQuMzczIDEuODEzIDUuMjI3IDIuNTA2Ljg1My42OTQgMS4yOCAxLjM4NyAxLjI4IDIuMTM0IDAgLjk2LS41ODcgMS44NjctMS40NCAyLjI0LS45Ni40OC0yLjQuNzQ3LTQuNDI3Ljc0Ny0yLjEzMyAwLTQuMjY3LS4yNjctNi4yOTQtLjhhMjIuODM0IDIyLjgzNCAwIDAgMS02LjYxMy0yLjYxM2MtLjE2LS4xMDctLjMyLS4xNi0uNDgtLjA1My0uMTYuMTA2LS4yMTMuMzE5LS4yMTMuNDc5djkuMjhjLS4wNTMuNDI3LjIxMy44LjU4NyAxLjAxM2EyMS40OSAyMS40OSAwIDAgMCA1LjQ0IDEuNzA3YzIuNC40OCA0Ljc5OS42OTMgNy4yNTIuNjkzIDMuODQgMCA3LjA0MS0uNTg2IDkuNjU0LTEuNzA2IDIuNC0uOTYgNC40OC0yLjYxMyA1Ljk3My00Ljc0N2ExMi40MSAxMi40MSAwIDAgMCAyLjA4LTcuMDkzIDExLjUxMiAxMS41MTIgMCAwIDAtMS4yMjYtNS40OTNjLTEuMDE0LTEuODE0LTIuNDU0LTMuMzA3LTQuMjE0LTQuNDI3YTM4LjYyNSAzOC42MjUgMCAwIDAtOC4yMTMtMy44OTQgNDguNzg0IDQ4Ljc4NCAwIDAgMS0zLjc4Ny0xLjc2Yy0uNjkzLS4zNzMtMS4zMzMtLjg1My0xLjgxMy0xLjQ0LS4zMi0uNDI3LS41MzMtLjkwNi0uNTMzLTEuMzg2IDAtLjQ4LjE2LTEuMDEzLjQyNi0xLjQ0LjM3NC0uNTMzLjk2LS45MDcgMS42NTMtMS4wNjcgMS4wMTQtLjI2NiAyLjEzNC0uNDI3IDMuMi0uMzc0IDIuMDI3IDAgNCAuMjY3IDUuOTc0LjY5NCAxLjgxNC4zNzMgMy41Mi45NiA1LjEyIDEuODE0LjIxMy4xMDYuNDguMTA2Ljk2IDBhLjY1Ni42NTYgMCAwIDAgLjI2Ny0uNTM0di04LjY5M2MwLS4yMTQtLjA1NC0uNDI3LS4xMDctLjY0LS4xMDctLjIxMy0uMzItLjQyNy0uNTMzLS40OEExOC43NjIgMTguNzYyIDAgMCAwIDk4LjQgNDcuMDRhNDUuOTggNDUuOTggMCAwIDAtNi42MTMtLjQ4eiIvPjwvc3ZnPgo=" alt="Logo Adobe Photoshop"><figcaption>Adobe Photoshop</figcaption></figure><figure><img src="data:image/webp;base64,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" alt="Logo Affinity"><figcaption>Affinity Designer</figcaption></figure></div>
+ <h3>Achievements</h3><ul class="ach"><li class="tilt" tabindex="0" role="button"><b>Juara 1</b><span>Begawi Taekwondo</span><small>Lihat detail →</small></li><li class="tilt" tabindex="0" role="button"><b>Juara 2</b><span>Gubernur Cup</span><small>Lihat detail →</small></li><li class="tilt" tabindex="0" role="button"><b>Juara 2</b><span>Kejati Lampung</span><small>Lihat detail →</small></li><li class="tilt" tabindex="0" role="button"><b>Juara 3</b><span>PBTI International Ksatria Taekwondo Series 2026</span><small>Lihat detail →</small></li></ul>
  <h3>Certificates</h3><div class="filt"><select id="fK" aria-label="Filter kategori"></select><select id="fT" aria-label="Filter tahun"></select><button class="cta" id="cAdd" type="button" hidden>+ Upload sertifikat</button></div>
  <p id="cInfo" role="status"></p><div class="gal" id="gal"></div>
+ <dialog id="aView"><h3 id="aJudul"></h3><p id="aIsi"></p><div class="gal" id="aGal"></div><form method="dialog"><button class="cta">Tutup</button></form></dialog>
  <dialog id="cForm"><form method="dialog">
   <label>File JPG, PNG, atau PDF<input type="file" name="f" accept=".jpg,.jpeg,.png,.pdf"></label>
   <label>Judul<input name="judul" required></label><label>Penyelenggara<input name="org" required></label>
   <label>Tahun<input name="tahun" type="number" min="1990" max="2100" required></label><label>Kategori<select name="kat"></select></label>
+  <label>Untuk pencapaian<select name="acara"></select></label>
   <p class="err" role="alert"></p><button class="cta" value="ok">Simpan</button> <button class="cta ghost" value="x" formnovalidate>Batal</button></form></dialog>
  <dialog id="cView"><div id="cBig"></div><p id="cCap"></p><div class="filt"><button class="cta ghost" id="cPrev">‹ Sebelumnya</button><button class="cta" id="cClose">Tutup</button><button class="cta ghost" id="cNext">Berikutnya ›</button></div></dialog>
 </div>
@@ -606,7 +625,8 @@ html:not(.flow) .hero .badge{display:block!important}
 <section class="contact" id="contacts">
   <div class="contact-grid">
     <div class="reveal">
-      <h2>Punya ide visual?<em>Mari berdiskusi.</em></h2>
+      <h2 class="ajak">Punya ide, ingin berkolaborasi, atau sekadar ingin menghubungi saya?</h2>
+      <p class="filt"><button type="button" class="cta" data-p="Saya ingin menghubungi kamu tentang ">Hubungi Saya</button><button type="button" class="cta ghost" data-p="Saya ingin mengajak berkolaborasi: ">Mari Berkolaborasi</button></p>
       <p class="lede">Tulis nama dan gambaran singkat kebutuhanmu. Pesannya akan dirapikan dan siap dikirim.</p>
     </div>
     <form class="reveal" id="brief" novalidate>
@@ -864,7 +884,7 @@ uniform float c;
   u.y+=.0035*b*smoothstep(.8,.25,v.y);
   u.x-=(m.x*.009)*head+(m.x*.006)*(1.-v.y);
   u.y-=(m.y*.004+n*.007)*head;
-  vec2 q=(v-p)*vec2(.684,1.);u-=d*exp(-dot(q,q)/.0032);
+  vec2 q=(v-p)*vec2(.684,1.);u-=d*exp(-dot(q,q)/.0011);
   vec2 a=(v-vec2(.464,.138))*vec2(.684,1.), b=(v-vec2(.580,.145))*vec2(.684,1.), j=(v-vec2(.52,.245))*vec2(.684,1.);
   u-=o*(exp(-dot(a,a)/.00012)+exp(-dot(b,b)/.00012));
   u.y-=c*.006*exp(-dot(j,j)/.0016);
@@ -896,10 +916,10 @@ let GP=[.5,.18], D=[0,0], V=[0,0], G=null, ditarik=false;
 function tarik(){ if(G) return; for(const i of [0,1]){ V[i]=(V[i]-D[i]*.18)*.82; D[i]+=V[i]; } }
 function uv(e){ const r=figure.getBoundingClientRect(); return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]; }
 figure.addEventListener('pointerdown',e=>{ ditarik=false; if(!gl) return; const [x,y]=uv(e);
-  if(((x-.5)/.15)**2+((y-.17)/.11)**2>1) return;
+  if(Math.min(Math.hypot((x-.45)*.684,y-.195),Math.hypot((x-.575)*.684,y-.2))>.032) return;
   e.preventDefault(); GP=[x,y]; G=[x,y]; D=[0,0]; V=[0,0]; figure.setPointerCapture(e.pointerId); });
 figure.addEventListener('pointermove',e=>{ if(!G) return; const [x,y]=uv(e); let dx=x-G[0], dy=y-G[1];
-  const l=Math.hypot(dx,dy), k=l>.09?.09/l:1; if(l>.008) ditarik=true; D=[dx*k,dy*k]; });
+  const l=Math.hypot(dx,dy), k=l>.045?.045/l:1; if(l>.008) ditarik=true; D=[dx*k,dy*k]; });
 for(const n of ['pointerup','pointercancel']) figure.addEventListener(n,()=>{ G=null; });
 for(const n of ['touchstart','touchmove','touchend']) figure.addEventListener(n,e=>{ if(G){ e.stopPropagation(); if(n==='touchmove') e.preventDefault(); } },{passive:false});
 figure.addEventListener('click',e=>{ if(ditarik){ e.stopImmediatePropagation(); ditarik=false; } },true);
@@ -1058,21 +1078,28 @@ const actions=$('actions'), status=$('status');
 const message=()=>{const n=$('fName').value.trim(), m=$('fMsg').value.trim(); if(!m){status.textContent='Tulis dulu gambaran idemu.'; $('fMsg').focus(); return null;} return `Halo Wahyu,${n?' saya '+n+'.':''}\n\n${m}`;};
 async function copy(text){ try{ await navigator.clipboard.writeText(text); return true; }catch(e){ const a=document.createElement('textarea'); a.value=text; document.body.appendChild(a); a.select(); let ok=false; try{ok=document.execCommand('copy')}catch(_){} a.remove(); return ok; } }
 $('brief').addEventListener('submit',e=>{ e.preventDefault(); if(!message()) return; const c=$('actions').querySelectorAll('[data-kirim]'); c.forEach(b=>b.hidden=false); status.textContent=c.length?'Mau kirim lewat mana?':'Kontak belum tersedia.'; });
+for(const b of document.querySelectorAll('[data-p]')) b.onclick=()=>{ $('fMsg').value=b.dataset.p; $('fMsg').focus(); };
 const button=(label,fn)=>{const b=document.createElement('button'); b.type='button'; b.className='cta ghost'; b.textContent=label; b.onclick=fn; actions.appendChild(b);};
 if(KONTAK.whatsapp) button('Kirim via WhatsApp',()=>{const m=message(); m&&window.open(`https://wa.me/${KONTAK.whatsapp}?text=${encodeURIComponent(m)}`,'_blank','noopener')});
-if(KONTAK.email) button('Kirim via Gmail',()=>{const m=message(); if(m) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(KONTAK.email)}&su=${encodeURIComponent('Diskusi desain')}&body=${encodeURIComponent(m)}`,'_blank','noopener')});
+if(KONTAK.email) button('Kirim via Gmail',()=>{const m=message(); if(m) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(KONTAK.email)}&su=${encodeURIComponent('Halo Wahyu')}&body=${encodeURIComponent(m)}`,'_blank','noopener')});
 if(KONTAK.instagram) button('Buka Instagram',()=>window.open(`https://instagram.com/${KONTAK.instagram}`,'_blank','noopener'));
 $('actions').querySelectorAll('button:not([type=submit])').forEach(x=>{ if(x.textContent.startsWith('Kirim via')){ x.dataset.kirim=1; x.hidden=true; } });
 
 /* ---------- layar laptop (buka/tutup) ---------- */
 const lapEl=$('laptop'), shellImg=lapEl.querySelector('img'), lid=document.createElement('div'), baseImg=shellImg.cloneNode(), cover=document.createElement('i');
 lid.className='lid'; cover.className='shell'; baseImg.className='base'; lid.append(shellImg,$('screen'),cover); lapEl.append(baseImg,lid);
-function openLid(){
-  const o={duration:2600,easing:'cubic-bezier(.45,0,.2,1)',fill:'backwards'};
-  lid.animate([{transform:'rotateX(-83deg)'},{transform:'rotateX(-83deg)',offset:.25},{transform:'rotateX(0deg)'}],o);
-  cover.animate([{opacity:1},{opacity:1,offset:.4},{opacity:0,offset:.68},{opacity:0}],o);
-  $('screen').animate([{filter:'brightness(0)'},{filter:'brightness(0)',offset:.72},{filter:'brightness(1)'}],o);
+let animLid=[], tertutup=false;
+function openLid(balik){
+  animLid.forEach(a=>a.cancel()); tertutup=!!balik;
+  const o={duration:2600,easing:'cubic-bezier(.45,0,.2,1)',fill:balik?'both':'backwards',direction:balik?'reverse':'normal'};
+  if(balik) o.duration=1400;
+  animLid.push(lid.animate([{transform:'rotateX(-83deg)'},{transform:'rotateX(-83deg)',offset:.25},{transform:'rotateX(0deg)'}],o));
+  animLid.push(cover.animate([{opacity:1},{opacity:1,offset:.4},{opacity:0,offset:.68},{opacity:0}],o));
+  animLid.push($('screen').animate([{filter:'brightness(0)'},{filter:'brightness(0)',offset:.72},{filter:'brightness(1)'}],o));
 }
+
+const tLid=document.createElement('button'); tLid.type='button'; tLid.className='cta ghost tlid'; tLid.textContent='Buka / tutup laptop';
+tLid.onclick=()=>openLid(!tertutup); lapEl.parentElement.after(tLid);
 
 /* ---------- ukuran ---------- */
 function fitFigure(){
@@ -1094,7 +1121,7 @@ if(FLOW){
     e.target.querySelectorAll('.reveal').forEach(x=>x.classList.add('seen')); playCur();
     }),{rootMargin:'-45% 0px -45% 0px'});
   semua.forEach(s=>io.observe(s));
-  if(!RM){ let siap=true; new IntersectionObserver(([e])=>{ if(e.intersectionRatio>=.6&&siap){ siap=false; openLid(); } else if(!e.isIntersecting) siap=true; },{threshold:[0,.6]}).observe($('laptop')); }
+  if(!RM){ let siap=true; new IntersectionObserver(([e])=>{ if(e.intersectionRatio>=.25&&siap){ siap=false; openLid(); } else if(!e.isIntersecting) siap=true; },{threshold:[0,.25]}).observe($('laptop')); }
   const awal=location.hash.slice(1); if(PAGES.includes(awal)) $(awal).scrollIntoView();
 } else { resize(); go(location.hash.slice(1)||'home',false); }
 document.fonts.ready.then(()=>{ resize(); if(FLOW) fitLaptop(); }); requestAnimationFrame(frame);
@@ -1106,11 +1133,13 @@ let LIRIK=[0,0], MATA=[0,0];
 for(const n of ['pointermove','pointerdown']) addEventListener(n,e=>{ const r=figure.getBoundingClientRect(), k=v=>Math.max(-1,Math.min(1,v));
   MATA=[k((e.clientX-r.left-r.width*.52)/(innerWidth*.35))*.006, k((e.clientY-r.top-r.height*.14)/(innerHeight*.4))*.0025]; },{passive:true});
 const gelembung=document.createElement('i'); gelembung.className='bubble'; figure.appendChild(gelembung);
+function letus(){ const beri=(css,kf,d)=>{ const e=document.createElement('i'); e.className='cipr'; e.style.cssText=css; figure.appendChild(e); e.animate(kf,{duration:d,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove(); };
+  beri('width:13%;background:none;border:3px solid #d7ff3f',[{transform:'translate(-50%,-50%) scale(.8)',opacity:1},{transform:'translate(-50%,-50%) scale(1.8,1.5)',opacity:0}],380);
+  for(let i=0;i<12;i++){ const a=i*Math.PI/6, r=50+Math.random()*45; beri(`width:${1.5+Math.random()*2}%`,[{transform:'translate(-50%,-50%) scale(1.8,.6)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+25}px) scale(.3)`,opacity:0}],620); } }
 function kunyah(t){ LIRIK=LIRIK.map((v,i)=>v+(MATA[i]-v)*.12);
   const s=(t/1000)%14, tiup=s>8&&s<11.5;
-  gelembung.classList.toggle('pop',s>=11.5&&s<11.8);
-  if(tiup) gelembung.style.transform=`translate(-50%,-50%) scale(${.15+.85*(s-8)/3.5})`; else if(s<11.5||s>=11.8) gelembung.style.transform='';
-  if(G) gelembung.style.transform='';
+  if(s>=11.5&&s<12){ if(!gelembung.dataset.pop){ gelembung.dataset.pop=1; letus(); } } else delete gelembung.dataset.pop;
+  if(tiup&&!G){ const p=(s-8)/3.5, k=.12+.88*(1-(1-p)**2), g=Math.sin(t/110)*.05*p; gelembung.style.transform=`translate(-50%,-50%) scale(${k*(1+g)},${k*(1-g)})`; } else gelembung.style.transform='';
   return (s>3&&s<7.5)||s>12 ? Math.abs(Math.sin(t/190)) : tiup ? .7 : 0; }
 { const KAT=['Academic','Organization','Competition','Training & Workshop','Other'], el=id=>document.getElementById(id), form=el('cForm'), F=form.querySelector('form'), view=el('cView'), diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1124,14 +1153,14 @@ function kunyah(t){ LIRIK=LIRIK.map((v,i)=>v+(MATA[i]-v)*.12);
     el('gal').innerHTML=list.map((c,i)=>`<article class="tilt"><button type="button" data-i="${i}">${isi(c)}<b>${esc(c.judul)}</b><br><small>${esc(c.org)} · ${esc(c.tahun)} · ${esc(c.kat)}</small></button>${PEMILIK?`<button type="button" class="own" data-e="${i}">Edit</button><button type="button" class="own" data-h="${i}">Hapus</button>`:''}</article>`).join(''); }
   async function tulis(certs){ const lama=DATA.certs; DATA.certs=certs; DATA.versi=Date.now();
     try{ await idb(DATA); }catch(e){ DATA.certs=lama; throw e; } gambar(); }
-  function buka(c){ edit=c; F.reset(); opsi(F.kat,KAT); if(c) for(const k of ['judul','org','tahun','kat']) F[k].value=c[k]; F.querySelector('.err').textContent=''; form.showModal(); }
+  function buka(c){ edit=c; F.reset(); opsi(F.kat,KAT); opsi(F.acara,prestasi().map(nama),'Tidak ada'); if(c) F.acara.value=c.acara||''; if(c) for(const k of ['judul','org','tahun','kat']) F[k].value=c[k]; F.querySelector('.err').textContent=''; form.showModal(); }
   async function file(f){ if(!/^(image\/(jpeg|png)|application\/pdf)$/.test(f.type)) throw 'Hanya JPG, PNG, atau PDF.';
     if(f.type==='application/pdf'){ if(f.size>2e6) throw 'PDF maksimal 2 MB.'; return new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(f);}); }
     const b=await createImageBitmap(f), s=Math.min(1,1600/Math.max(b.width,b.height)), k=document.createElement('canvas'); k.width=b.width*s; k.height=b.height*s;
     const x=k.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,k.width,k.height); x.drawImage(b,0,0,k.width,k.height); return k.toDataURL('image/jpeg',.82); }
   F.onsubmit=async e=>{ if(e.submitter.value!=='ok') return; e.preventDefault();
     try{ const f=F.f.files[0]; if(!f&&!edit) throw 'Pilih file dulu.';
-      const c={judul:F.judul.value,org:F.org.value,tahun:F.tahun.value,kat:F.kat.value,src:f?await file(f):edit.src};
+      const c={judul:F.judul.value,org:F.org.value,tahun:F.tahun.value,kat:F.kat.value,acara:F.acara.value,src:f?await file(f):edit.src};
       const a=DATA.certs||[]; await tulis(edit?a.map(x=>x===edit?c:x):[c,...a]); form.close();
     }catch(er){ F.querySelector('.err').textContent=typeof er==='string'?er:'Gagal menyimpan.'; } };
   const terbang=balik=>{ if(diam||!asal) return null; const a=asal.getBoundingClientRect(), b=view.getBoundingClientRect();
@@ -1144,6 +1173,14 @@ function kunyah(t){ LIRIK=LIRIK.map((v,i)=>v+(MATA[i]-v)*.12);
   el('gal').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const {i,e:ed,h}=b.dataset;
     if(ed!==undefined) buka(list[ed]); else if(h!==undefined){ if(b.textContent==='Hapus') b.textContent='Yakin hapus?'; else tulis(DATA.certs.filter(x=>x!==list[h])); }
     else{ asal=b; tampil(+i); view.showModal(); terbang(false); } };
+  function prestasi(){ return [...document.querySelectorAll('.ach li')]; }
+  function nama(li){ return li.querySelector('b').textContent+' '+li.querySelector('span').textContent; }
+  for(const li of prestasi()){ const lihat=()=>{ const n=nama(li), ada=(DATA.certs||[]).filter(c=>c.acara===n);
+      el('aJudul').textContent=n; el('aIsi').textContent=ada.length?'Ketuk sertifikat untuk memperbesar.':'Sertifikat belum ditambahkan.';
+      el('aGal').innerHTML=ada.map(c=>`<article class="tilt"><button type="button">${isi(c)}<b>${esc(c.judul)}</b></button></article>`).join('');
+      el('aGal').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ el('aView').close(); el('fK').value=el('fT').value=''; gambar(); asal=li; tampil(list.indexOf(ada[i])); view.showModal(); terbang(false); });
+      el('aView').showModal(); };
+    li.onclick=lihat; li.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); lihat(); } }; }
   el('cClose').onclick=tutup; view.addEventListener('cancel',e=>{ e.preventDefault(); tutup(); });
   el('cPrev').onclick=()=>tampil(idx-1); el('cNext').onclick=()=>tampil(idx+1);
   el('fK').onchange=el('fT').onchange=gambar; el('cAdd').hidden=!PEMILIK; el('cAdd').onclick=()=>buka(null); gambar();
@@ -1216,6 +1253,22 @@ if(PEMILIK){
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([html],{type:'text/html'})); a.download='portfolio-wahyu-publik.html'; document.body.appendChild(a); a.click(); a.remove(); info('File publik diunduh.'); };
 }
 })();
+</script>
+<script>
+addEventListener('load',()=>setTimeout(()=>{
+  const bentuk=['8,0 34,4 24,30 38,32 6,78 14,42 0,40','0,6 30,0 20,24 34,26 12,62 14,34','4,0 26,10 14,52 0,22'];
+  const letak=[[2,4,1.2],[70,2,1],[76,40,1.4],[0,48,1.3],[60,78,.9],[14,82,.8],[40,0,.7],[84,76,.8],[20,20,.7]];
+  const svg='<svg class="petir" viewBox="0 0 120 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+letak.map(([x,y,s],i)=>`<g transform="translate(${x*1.1} ${y*1.1}) scale(${s*.6})"><path style="animation-delay:-${i*.37}s;animation-duration:${1.6+i%3*.5}s" d="M${bentuk[i%3]}Z"/></g>`).join('')+'</svg>';
+  for(const box of document.querySelectorAll('#portrait,.card .ph')){
+    let img=box.querySelector('img'); if(!img){ img=new Image(); img.alt=''; box.style.backgroundImage='none'; box.appendChild(img); }
+    const asal=document.getElementById('cutImg'); asal.decode().then(()=>{ const c=document.createElement('canvas'); c.width=640; c.height=760; c.getContext('2d').drawImage(asal,-240,70); img.src=c.toDataURL('image/webp'); }).catch(()=>{});
+    img.classList.add('hidup'); box.insertAdjacentHTML('afterbegin',svg);
+    const b=document.createElement('i'); b.className='tiup'; box.appendChild(b);
+    const atur=()=>{ const W=box.clientWidth,H=box.clientHeight,w=img.naturalWidth,n=img.naturalHeight; if(!W||!w) return; const s=Math.max(W/w,H/n), [px,py]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+      b.style.left=(W-w*s)*px+.5*w*s+'px'; b.style.top=(H-n*s)*py+.546*n*s+'px'; };
+    img.addEventListener('load',atur); new ResizeObserver(atur).observe(box); atur();
+  }
+},600));
 </script>
 </body>
 </html>
