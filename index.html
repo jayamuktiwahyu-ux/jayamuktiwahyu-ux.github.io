@@ -497,8 +497,8 @@ html:not(.flow) .hero .badge{display:block!important}
 .petir{position:absolute;inset:0;width:100%;height:100%;z-index:0;fill:#c8ff2e}
 .petir path{transform-box:fill-box;transform-origin:center;animation:serpih 2.4s ease-in-out infinite alternate}
 @keyframes serpih{0%{transform:translate(0,6px) rotate(-7deg) scale(.9);opacity:.65}45%{opacity:1}55%{opacity:.35}100%{transform:translate(0,-8px) rotate(9deg) scale(1.15);opacity:1}}
-.hidup{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform-origin:50% 100%;animation:napas 4s ease-in-out infinite}
-@keyframes napas{50%{transform:scale(1.025) rotate(.7deg)}}
+.hidup{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform-origin:50% 100%;animation:napasFoto 4s ease-in-out infinite}
+@keyframes napasFoto{50%{transform:scale(1.025)}}
 .tiup{position:absolute;z-index:2;width:22%;aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle at 32% 30%,#fff 0 6%,#eaff9a 14%,#b6ff1ae0 60%,#7ed400);animation:tiup 6s ease-in-out infinite}
 @keyframes tiup{0%,25%{transform:translate(-50%,-50%) scale(0);opacity:1}55%{transform:translate(-50%,-50%) scale(.75,.68)}63%{transform:translate(-50%,-50%) scale(.82,.9)}78%{transform:translate(-50%,-50%) scale(1.05,.96);opacity:1}84%{transform:translate(-50%,-50%) scale(1.55);opacity:0}100%{transform:translate(-50%,-50%) scale(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.petir path,.hidup,.tiup{animation:none}}
@@ -517,7 +517,7 @@ background:radial-gradient(circle closest-side,#0e0e0e 0 13%,#e8e8e8 14% 19%,#00
 .ach:not(.buka){display:none}
 @media (prefers-reduced-motion:reduce){.induk .disc,.ach.buka .disc{animation:none}}
 .portrait img.hidup,.card .ph img.hidup{height:100%;translate:none}
-.hidup.mata{opacity:0;z-index:1;animation:napas 4s ease-in-out infinite,mata 4.5s step-end infinite}@keyframes mata{0%{opacity:0}92%{opacity:1}96%{opacity:0}}
+.hidup.mata{opacity:0;z-index:1;animation:napasFoto 4s ease-in-out infinite,mata 4.5s step-end infinite}@keyframes mata{0%{opacity:0}92%{opacity:1}96%{opacity:0}}
 .petir{opacity:.35}.petir path{animation-duration:6s!important}
 .ach,.induk{display:none!important}
 .film{display:flex;align-items:center}
