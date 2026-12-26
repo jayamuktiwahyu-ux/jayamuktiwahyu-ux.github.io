@@ -470,6 +470,7 @@ html:not(.flow) .hero .badge{display:block!important}
 .cta:not(.ghost),.cta:not(.ghost):hover,.nav .tag[aria-current="true"],.spin button[aria-pressed=true],.round.solid,.round:hover{background:var(--lime);color:var(--black)}
 .hero .script{color:var(--lime)}
 ::selection{background:var(--lime);color:var(--black)}
+#actions [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -552,8 +553,6 @@ html:not(.flow) .hero .badge{display:block!important}
 <section class="studio" id="studio">
   <div class="studio-grid">
     <div class="reveal">
-      <h2>Desain visual, dengan cara pikir fisika.</h2>
-      <p class="lede">Saya Wahyu, Graphic Designer &amp; Visual Creative, sekaligus mahasiswa Pendidikan Fisika di UIN Raden Intan Lampung.</p>
       <dl class="facts">
         <div><dt>Nama</dt><dd>Wahyu W.J.M.</dd></div>
         <div><dt>Peran</dt><dd>Graphic Designer &amp; Visual Creative</dd></div>
@@ -580,7 +579,7 @@ html:not(.flow) .hero .badge{display:block!important}
     <form class="reveal" id="brief" novalidate>
       <label>Nama<input id="fName" autocomplete="name" maxlength="80"></label>
       <label>Ceritakan idemu<textarea id="fMsg" maxlength="1500"></textarea></label>
-      <div class="actions" id="actions"><button class="cta" type="submit">Salin pesan</button></div>
+      <div class="actions" id="actions"><button class="cta" type="submit">Kirim</button></div>
       <p class="status" id="status" role="status"></p>
     </form>
   </div>
@@ -819,18 +818,19 @@ function kedip(){ if(RM) return; const set=v=>{ merem=v; $('kedip').style.opacit
   set(true); setTimeout(()=>set(false),150); setTimeout(kedip,2200+Math.random()*2600); }
 setTimeout(kedip,1800);
 function initGL(){
-  if(RM||FLOW) return; // HP: pakai foto biasa agar tidak pernah kosong
+  if(RM) return; // HP: pakai foto biasa agar tidak pernah kosong
   const img=$('cutImg'); cvs=document.createElement('canvas');
   const g=cvs.getContext('webgl',{premultipliedAlpha:true,antialias:false}); if(!g) return;
   const sh=(t,s)=>{const o=g.createShader(t); g.shaderSource(o,s); g.compileShader(o); return o;};
   const p=g.createProgram();
   g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
-  g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float b,n;uniform vec2 m;
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float b,n;uniform vec2 m,p,d;
   void main(){vec2 u=v;float chest=exp(-pow((v.y-.46)/.17,2.));float head=smoothstep(.36,.22,v.y);
   u.x=.5+(u.x-.5)/(1.+.011*b*chest);
   u.y+=.0035*b*smoothstep(.8,.25,v.y);
   u.x-=(m.x*.009)*head+(m.x*.006)*(1.-v.y);
   u.y-=(m.y*.004+n*.007)*head;
+  vec2 q=(v-p)*vec2(.684,1.);u-=d*exp(-dot(q,q)/.0032);
   gl_FragColor=texture2D(t,u);}`));
   g.linkProgram(p); if(!g.getProgramParameter(p,g.LINK_STATUS)) return; g.useProgram(p);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
@@ -846,13 +846,27 @@ function initGL(){
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);
   }catch(e){ return; }
-  U={b:g.getUniformLocation(p,'b'),m:g.getUniformLocation(p,'m'),n:g.getUniformLocation(p,'n')};
+  U={b:g.getUniformLocation(p,'b'),m:g.getUniformLocation(p,'m'),n:g.getUniformLocation(p,'n'),p:g.getUniformLocation(p,'p'),d:g.getUniformLocation(p,'d')};
   gl=g; figure.appendChild(cvs); sizeGL(); drawGL(0); figure.classList.add('gl');
   cvs.addEventListener('webglcontextlost',e=>{e.preventDefault(); gl=null; figure.classList.remove('gl'); cvs.remove();});
 }
 let mx=0,my=0,emx=0,emy=0,nod=0;
 function sizeGL(){ if(!gl) return; const d=Math.min(devicePixelRatio||1,2); cvs.width=Math.min(1078,Math.round(figure.clientWidth*d)); cvs.height=Math.round(cvs.width*1575/1078); gl.viewport(0,0,cvs.width,cvs.height); }
-function drawGL(t){ if(!gl) return; gl.bindTexture(gl.TEXTURE_2D,TEX[merem?1:0]); gl.uniform1f(U.b,Math.sin(t*.0016)); gl.uniform2f(U.m,emx,emy); gl.uniform1f(U.n,Math.sin(Math.min(nod,1)*Math.PI)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+function drawGL(t){ if(!gl) return; gl.bindTexture(gl.TEXTURE_2D,TEX[merem?1:0]); gl.uniform1f(U.b,Math.sin(t*.0016)); gl.uniform2f(U.m,emx+Math.sin(t*.0009)*.45,emy); tarik(); gl.uniform2f(U.p,GP[0],GP[1]); gl.uniform2f(U.d,D[0],D[1]); gl.uniform1f(U.n,Math.sin(Math.min(nod,1)*Math.PI)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+/* ---------- pipi karet: tarik wajah, lepas, lalu membal ---------- */
+let GP=[.5,.18], D=[0,0], V=[0,0], G=null, ditarik=false;
+function tarik(){ if(G) return; for(const i of [0,1]){ V[i]=(V[i]-D[i]*.18)*.82; D[i]+=V[i]; } }
+function uv(e){ const r=figure.getBoundingClientRect(); return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]; }
+figure.addEventListener('pointerdown',e=>{ ditarik=false; if(!gl) return; const [x,y]=uv(e);
+  if(((x-.5)/.15)**2+((y-.17)/.11)**2>1) return;
+  e.preventDefault(); GP=[x,y]; G=[x,y]; D=[0,0]; V=[0,0]; figure.setPointerCapture(e.pointerId); });
+figure.addEventListener('pointermove',e=>{ if(!G) return; const [x,y]=uv(e); let dx=x-G[0], dy=y-G[1];
+  const l=Math.hypot(dx,dy), k=l>.09?.09/l:1; if(l>.008) ditarik=true; D=[dx*k,dy*k]; });
+for(const n of ['pointerup','pointercancel']) figure.addEventListener(n,()=>{ G=null; });
+for(const n of ['touchstart','touchmove','touchend']) figure.addEventListener(n,e=>{ if(G){ e.stopPropagation(); if(n==='touchmove') e.preventDefault(); } },{passive:false});
+figure.addEventListener('click',e=>{ if(ditarik){ e.stopImmediatePropagation(); ditarik=false; } },true);
+figure.addEventListener('dragstart',e=>e.preventDefault());
+(function putar(t){ if(gl&&FLOW) drawGL(t||0); requestAnimationFrame(putar); })();
 Promise.all([$('cutImg').decode(),$('kedip').decode()]).then(initGL).catch(()=>{});
 const say=$('say'), openWork=()=>{ if(!RM) figure.animate([{translate:'0 0'},{translate:'0 -22px',offset:.45},{translate:'0 0'}],{duration:380,easing:'ease-out'}); setTimeout(()=>{ if(page==='home') go('studio'); },RM?0:300); };
 figure.addEventListener('click',openWork); say.addEventListener('click',openWork);
@@ -1005,11 +1019,12 @@ function frame(t){
 const actions=$('actions'), status=$('status');
 const message=()=>{const n=$('fName').value.trim(), m=$('fMsg').value.trim(); if(!m){status.textContent='Tulis dulu gambaran idemu.'; $('fMsg').focus(); return null;} return `Halo Wahyu,${n?' saya '+n+'.':''}\n\n${m}`;};
 async function copy(text){ try{ await navigator.clipboard.writeText(text); return true; }catch(e){ const a=document.createElement('textarea'); a.value=text; document.body.appendChild(a); a.select(); let ok=false; try{ok=document.execCommand('copy')}catch(_){} a.remove(); return ok; } }
-$('brief').addEventListener('submit',async e=>{ e.preventDefault(); const m=message(); if(!m) return; status.textContent=await copy(m)?'Pesan disalin. Tempel di chat atau email untuk Wahyu.':'Tidak bisa menyalin otomatis. Blok teks pesanmu lalu salin manual.'; });
+$('brief').addEventListener('submit',e=>{ e.preventDefault(); if(!message()) return; const c=$('actions').querySelectorAll('[data-kirim]'); c.forEach(b=>b.hidden=false); status.textContent=c.length?'Mau kirim lewat mana?':'Kontak belum tersedia.'; });
 const button=(label,fn)=>{const b=document.createElement('button'); b.type='button'; b.className='cta ghost'; b.textContent=label; b.onclick=fn; actions.appendChild(b);};
 if(KONTAK.whatsapp) button('Kirim via WhatsApp',()=>{const m=message(); m&&window.open(`https://wa.me/${KONTAK.whatsapp}?text=${encodeURIComponent(m)}`,'_blank','noopener')});
-if(KONTAK.email) button('Kirim via email',()=>{const m=message(); if(m) location.href=`mailto:${KONTAK.email}?subject=${encodeURIComponent('Diskusi desain')}&body=${encodeURIComponent(m)}`});
+if(KONTAK.email) button('Kirim via Gmail',()=>{const m=message(); if(m) window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(KONTAK.email)}&su=${encodeURIComponent('Diskusi desain')}&body=${encodeURIComponent(m)}`,'_blank','noopener')});
 if(KONTAK.instagram) button('Buka Instagram',()=>window.open(`https://instagram.com/${KONTAK.instagram}`,'_blank','noopener'));
+$('actions').querySelectorAll('button:not([type=submit])').forEach(x=>{ if(x.textContent.startsWith('Kirim via')){ x.dataset.kirim=1; x.hidden=true; } });
 
 /* ---------- layar laptop (buka/tutup) ---------- */
 const lapEl=$('laptop'), shellImg=lapEl.querySelector('img'), lid=document.createElement('div'), baseImg=shellImg.cloneNode(), cover=document.createElement('i');
