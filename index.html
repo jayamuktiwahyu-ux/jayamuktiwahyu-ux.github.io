@@ -471,6 +471,23 @@ html:not(.flow) .hero .badge{display:block!important}
 .hero .script{color:var(--lime)}
 ::selection{background:var(--lime);color:var(--black)}
 #actions [hidden]{display:none!important}
+.xs{background:#0e0e0e;color:#fff;border-radius:20px;padding:clamp(16px,4vw,40px);margin:32px 16px 0}
+.xs h3{margin:28px 0 12px;font-size:1.3rem}.xs ul{list-style:none;padding:0;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips li{border:1px solid #fff3;border-radius:99px;padding:8px 14px;background:#ffffff0d}.chips li::before{content:"● ";color:var(--lime)}
+.tools{display:flex;gap:12px;flex-wrap:wrap}.tools figure{margin:0;text-align:center;padding:16px;width:140px;border:1px solid #fff2;border-radius:16px;transition:.3s}.tools figure:hover{transform:translateY(-5px);border-color:var(--lime)}.tools img{width:56px;height:56px}
+.ach,.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.tilt{position:relative;background:#ffffff0f;border:1px solid #fff2;border-radius:16px;padding:16px;transition:transform .25s;backdrop-filter:blur(8px)}
+.tilt:hover,.tilt:active{background-image:radial-gradient(circle at var(--x,50%) var(--y,50%),#d7ff3f26,transparent 60%)}
+.ach b{display:block;color:var(--lime)}
+.gal img,.gal .pdf{width:100%;aspect-ratio:4/3;object-fit:contain;display:grid;place-items:center;background:#000;border-radius:8px}
+.gal button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}.gal .own{color:var(--lime);width:auto;margin:8px 12px 0 0}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.filt select{padding:8px;border-radius:8px}
+#cForm,#cView{background:#191919;color:#fff;border:1px solid #fff3;border-radius:16px;width:min(92vw,900px);max-height:92vh}
+#cForm{width:min(92vw,420px)}#cForm label{display:block;margin-bottom:10px}#cForm input,#cForm select{display:block;width:100%;padding:8px;box-sizing:border-box}.err{color:#ff8a8a}
+#cView::backdrop{background:#000c}#cBig img{display:block;max-width:100%;max-height:68vh;margin:auto}#cBig iframe{width:100%;height:68vh;border:0;background:#fff}
+.bubble{position:absolute;left:52%;top:21.9%;width:13%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;background:radial-gradient(circle at 32% 30%,#fff 0 6%,#eaff9a 14%,#b6ff1ae0 60%,#7ed400);z-index:3}
+.bubble.pop{animation:pop .3s forwards}@keyframes pop{to{transform:translate(-50%,-50%) scale(1.35);opacity:0;border:3px dashed #d7ff3f;background:none}}
+@media (prefers-reduced-motion:reduce){.tilt,.tools figure{transition:none;transform:none!important}.bubble{display:none}}
 </style>
 </head>
 <body>
@@ -553,9 +570,12 @@ html:not(.flow) .hero .badge{display:block!important}
 <section class="studio" id="studio">
   <div class="studio-grid">
     <div class="reveal">
+      <h2>Personal Identity</h2>
+      <p class="lede">Graphic designer yang memiliki ketertarikan pada komunikasi visual, kreativitas, teknologi, dan pengembangan media pembelajaran. Senang mengeksplorasi ide dan mengubahnya menjadi karya visual yang kreatif dan komunikatif.</p>
       <dl class="facts">
-        <div><dt>Nama</dt><dd>Wahyu W.J.M.</dd></div>
+        <div><dt>Nama</dt><dd>Wahyu Widodo Jayamukti</dd></div>
         <div><dt>Peran</dt><dd>Graphic Designer &amp; Visual Creative</dd></div>
+        <div><dt>Fakultas</dt><dd>Tarbiyah dan Keguruan</dd></div>
         <div><dt>Program studi</dt><dd>Pendidikan Fisika</dd></div>
         <div><dt>Kampus</dt><dd>UIN Raden Intan Lampung</dd></div>
         <div><dt>Semester</dt><dd>5</dd></div>
@@ -568,6 +588,19 @@ html:not(.flow) .hero .badge{display:block!important}
       <div class="holder" id="holder"></div>
     </div>
   </div>
+<div class="xs">
+ <h3>Skills &amp; Expertise</h3><ul class="chips"><li>Graphic Design</li><li>Visual Communication</li><li>UI/UX Design</li><li>Educational Media Development</li><li>Creative Design</li></ul>
+ <h3>Design Tools</h3><div class="tools"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDAxZTM2IiBkPSJNMjIuNjY3IDEuNmg4Mi42NjZDMTE3Ljg2NyAxLjYgMTI4IDExLjczMyAxMjggMjQuMjY3djc5LjQ2NmMwIDEyLjUzNC0xMC4xMzMgMjIuNjY3LTIyLjY2NyAyMi42NjdIMjIuNjY3QzEwLjEzMyAxMjYuNCAwIDExNi4yNjcgMCAxMDMuNzMzVjI0LjI2N0MwIDExLjczMyAxMC4xMzMgMS42IDIyLjY2NyAxLjZaIi8+PHBhdGggZmlsbD0iIzMxYThmZiIgZD0iTTQ1Ljg2NyAzMy4zMzNjLTEuNiAwLTMuMiAwLTQuODUzLjA1NC0xLjY1NC4wNTMtMy4yMDEuMDUzLTQuNjQxLjEwNy0xLjQ0LjA1My0yLjc3My4wNTMtNC4wNTMuMTA2LTEuMjI3LjA1My0yLjA4LjA1My0yLjk4Ny4wNTMtLjM3MyAwLS41MzMuMjEzLS41MzMuNTg3djU0Ljg4YzAgLjQ4LjIxMy42OTQuNjQuNjk0aDEwLjM0N2MuMzczLS4wNTQuNjQtLjM3NC41ODYtLjc0N3YtMTcuMTJjMS4wMTMgMCAxLjc2IDAgMi4yOTQuMDUzLjUzMy4wNTMgMS4zODYuMDUzIDIuNjY2LjA1MyA0LjM3NCAwIDguMzc0LS40OCAxMi0xLjgxMyAzLjQ2Ny0xLjI4IDYuNDU0LTMuNTIgOC41ODctNi41MDcgMi4xMzMtMi45ODYgMy4yLTYuNzczIDMuMi0xMS4zNiAwLTIuNC0uNDI2LTQuNjkzLTEuMjI2LTYuOTMzQTE2Ljk4IDE2Ljk4IDAgMCAwIDY0IDM5LjM2YTE5LjA0OSAxOS4wNDkgMCAwIDAtNy4xNDctNC4zNzRjLTIuOTg3LTEuMTItNi42MTMtMS42NTMtMTAuOTg2LTEuNjUzWm0xLjE5IDEwLjUwNWMxLjkuMDM2IDMuNzUuMzY4IDUuNDc2IDEuMDY4IDEuNTQ3LjU4NyAyLjgyNyAxLjY1NCAzLjczNCAzLjA0YTguNzc5IDguNzc5IDAgMCAxIDEuMjI3IDQuNzQ4YzAgMi4zNDYtLjUzNCA0LjE2LTEuNjU0IDUuNDkzLTEuMTc0IDEuMzMzLTIuNjY3IDIuMzQ3LTQuMzczIDIuODI3LTEuOTc0LjY0LTQuMDU0Ljk1OS02LjEzNC45NTloLTIuODI3Yy0uNjQgMC0xLjMzMi0uMDUzLTIuMDc5LS4xMDZ2LTE3LjkyYy4zNzMtLjA1NCAxLjEyLS4xMDcgMi4xODctLjA1MyAxLjAxMy0uMDU0IDIuMjM5LS4wNTQgMy42MjYtLjA1NC4yNzMtLjAwNy41NDYtLjAwOC44MTctLjAwMnptNDQuNzMgMi43MjNjLTMuNzg3IDAtNi45MzQuNTg2LTkuNDQgMS44NjYtMi4yOTMgMS4wNjctNC4yNjcgMi43NzMtNS42IDQuOTA2LTEuMTczIDEuOTc0LTEuODE0IDQuMTYtMS44MTQgNi40NTRhMTEuNDQ3IDExLjQ0NyAwIDAgMCAxLjIyNyA1LjQ0IDEzLjgwOSAxMy44MDkgMCAwIDAgNC4wNTQgNC41MzMgMzIuNjI5IDMyLjYyOSAwIDAgMCA3LjU3MyAzLjg0YzIuNjEzIDEuMDEzIDQuMzczIDEuODEzIDUuMjI3IDIuNTA2Ljg1My42OTQgMS4yOCAxLjM4NyAxLjI4IDIuMTM0IDAgLjk2LS41ODcgMS44NjctMS40NCAyLjI0LS45Ni40OC0yLjQuNzQ3LTQuNDI3Ljc0Ny0yLjEzMyAwLTQuMjY3LS4yNjctNi4yOTQtLjhhMjIuODM0IDIyLjgzNCAwIDAgMS02LjYxMy0yLjYxM2MtLjE2LS4xMDctLjMyLS4xNi0uNDgtLjA1My0uMTYuMTA2LS4yMTMuMzE5LS4yMTMuNDc5djkuMjhjLS4wNTMuNDI3LjIxMy44LjU4NyAxLjAxM2EyMS40OSAyMS40OSAwIDAgMCA1LjQ0IDEuNzA3YzIuNC40OCA0Ljc5OS42OTMgNy4yNTIuNjkzIDMuODQgMCA3LjA0MS0uNTg2IDkuNjU0LTEuNzA2IDIuNC0uOTYgNC40OC0yLjYxMyA1Ljk3My00Ljc0N2ExMi40MSAxMi40MSAwIDAgMCAyLjA4LTcuMDkzIDExLjUxMiAxMS41MTIgMCAwIDAtMS4yMjYtNS40OTNjLTEuMDE0LTEuODE0LTIuNDU0LTMuMzA3LTQuMjE0LTQuNDI3YTM4LjYyNSAzOC42MjUgMCAwIDAtOC4yMTMtMy44OTQgNDguNzg0IDQ4Ljc4NCAwIDAgMS0zLjc4Ny0xLjc2Yy0uNjkzLS4zNzMtMS4zMzMtLjg1My0xLjgxMy0xLjQ0LS4zMi0uNDI3LS41MzMtLjkwNi0uNTMzLTEuMzg2IDAtLjQ4LjE2LTEuMDEzLjQyNi0xLjQ0LjM3NC0uNTMzLjk2LS45MDcgMS42NTMtMS4wNjcgMS4wMTQtLjI2NiAyLjEzNC0uNDI3IDMuMi0uMzc0IDIuMDI3IDAgNCAuMjY3IDUuOTc0LjY5NCAxLjgxNC4zNzMgMy41Mi45NiA1LjEyIDEuODE0LjIxMy4xMDYuNDguMTA2Ljk2IDBhLjY1Ni42NTYgMCAwIDAgLjI2Ny0uNTM0di04LjY5M2MwLS4yMTQtLjA1NC0uNDI3LS4xMDctLjY0LS4xMDctLjIxMy0uMzItLjQyNy0uNTMzLS40OEExOC43NjIgMTguNzYyIDAgMCAwIDk4LjQgNDcuMDRhNDUuOTggNDUuOTggMCAwIDAtNi42MTMtLjQ4eiIvPjwvc3ZnPgo=" alt="Logo Adobe Photoshop"><figcaption>Adobe Photoshop</figcaption></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMUI3MkJFIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QWZmaW5pdHkgRGVzaWduZXI8L3RpdGxlPjxwYXRoIGQ9Ik0xMC40NCAwTDAgMTguMDgzdjUuMTk3YS43Mi43MiAwIDAwLjcxMy43MmgxMC4wMjNMNS43IDE1LjI3NyAxNC41MiAwem01LjE2IDBsLTQuODYgOC40MTggMy43MTggNi40MzlIMjRWLjcxOEEuNzIuNzIgMCAwMDIzLjI4IDB6bS01LjQgOS4zNTNsLTIuMDY0IDMuNTc1YTEuMjg5IDEuMjg5IDAgMDAwIDEuMjg4Yy4yMy40LjY1Ni42NCAxLjExNy42NGg0LjEyNXptLTMuMTIyIDYuNDRMMTEuODE2IDI0aDExLjQ3MWEuNzIuNzIgMCAwMC43MTMtLjcxOHYtNy40OVoiLz48L3N2Zz4=" alt="Logo Affinity Designer"><figcaption>Affinity Designer</figcaption></figure></div>
+ <h3>Achievements</h3><ul class="ach"><li class="tilt"><b>Juara 1</b><span>Begawi Taekwondo</span></li><li class="tilt"><b>Juara 2</b><span>Gubernur Cup</span></li><li class="tilt"><b>Juara 2</b><span>Kejati Lampung</span></li><li class="tilt"><b>Juara 3</b><span>PBTI International Ksatria Taekwondo Series 2026</span></li><li class="tilt"><b>Duta Atribut Berbakat</b><span>Gen C UIN Raden Intan Lampung 2025</span></li></ul>
+ <h3>Certificates</h3><div class="filt"><select id="fK" aria-label="Filter kategori"></select><select id="fT" aria-label="Filter tahun"></select><button class="cta" id="cAdd" type="button" hidden>+ Upload sertifikat</button></div>
+ <p id="cInfo" role="status"></p><div class="gal" id="gal"></div>
+ <dialog id="cForm"><form method="dialog">
+  <label>File JPG, PNG, atau PDF<input type="file" name="f" accept=".jpg,.jpeg,.png,.pdf"></label>
+  <label>Judul<input name="judul" required></label><label>Penyelenggara<input name="org" required></label>
+  <label>Tahun<input name="tahun" type="number" min="1990" max="2100" required></label><label>Kategori<select name="kat"></select></label>
+  <p class="err" role="alert"></p><button class="cta" value="ok">Simpan</button> <button class="cta ghost" value="x" formnovalidate>Batal</button></form></dialog>
+ <dialog id="cView"><div id="cBig"></div><p id="cCap"></p><div class="filt"><button class="cta ghost" id="cPrev">‹ Sebelumnya</button><button class="cta" id="cClose">Tutup</button><button class="cta ghost" id="cNext">Berikutnya ›</button></div></dialog>
+</div>
 </section>
 
 <section class="contact" id="contacts">
@@ -824,13 +857,18 @@ function initGL(){
   const sh=(t,s)=>{const o=g.createShader(t); g.shaderSource(o,s); g.compileShader(o); return o;};
   const p=g.createProgram();
   g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
-  g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float b,n;uniform vec2 m,p,d;
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float b,n;uniform vec2 m,p,d,o;
+uniform float c;
   void main(){vec2 u=v;float chest=exp(-pow((v.y-.46)/.17,2.));float head=smoothstep(.36,.22,v.y);
   u.x=.5+(u.x-.5)/(1.+.011*b*chest);
   u.y+=.0035*b*smoothstep(.8,.25,v.y);
   u.x-=(m.x*.009)*head+(m.x*.006)*(1.-v.y);
   u.y-=(m.y*.004+n*.007)*head;
   vec2 q=(v-p)*vec2(.684,1.);u-=d*exp(-dot(q,q)/.0032);
+  vec2 a=(v-vec2(.464,.138))*vec2(.684,1.), b=(v-vec2(.580,.145))*vec2(.684,1.), j=(v-vec2(.52,.245))*vec2(.684,1.);
+  u-=o*(exp(-dot(a,a)/.00012)+exp(-dot(b,b)/.00012));
+  u.y-=c*.006*exp(-dot(j,j)/.0016);
+  for(int k=0;k<2;k++){vec2 s=v-(k==0?vec2(.45,.195):vec2(.575,.2)); u-=s*c*.07*exp(-dot(s,s)/.0009);}
   gl_FragColor=texture2D(t,u);}`));
   g.linkProgram(p); if(!g.getProgramParameter(p,g.LINK_STATUS)) return; g.useProgram(p);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
@@ -846,13 +884,13 @@ function initGL(){
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c);
   }catch(e){ return; }
-  U={b:g.getUniformLocation(p,'b'),m:g.getUniformLocation(p,'m'),n:g.getUniformLocation(p,'n'),p:g.getUniformLocation(p,'p'),d:g.getUniformLocation(p,'d')};
+  U={b:g.getUniformLocation(p,'b'),m:g.getUniformLocation(p,'m'),n:g.getUniformLocation(p,'n'),p:g.getUniformLocation(p,'p'),d:g.getUniformLocation(p,'d'),o:g.getUniformLocation(p,'o'),c:g.getUniformLocation(p,'c')};
   gl=g; figure.appendChild(cvs); sizeGL(); drawGL(0); figure.classList.add('gl');
   cvs.addEventListener('webglcontextlost',e=>{e.preventDefault(); gl=null; figure.classList.remove('gl'); cvs.remove();});
 }
 let mx=0,my=0,emx=0,emy=0,nod=0;
 function sizeGL(){ if(!gl) return; const d=Math.min(devicePixelRatio||1,2); cvs.width=Math.min(1078,Math.round(figure.clientWidth*d)); cvs.height=Math.round(cvs.width*1575/1078); gl.viewport(0,0,cvs.width,cvs.height); }
-function drawGL(t){ if(!gl) return; gl.bindTexture(gl.TEXTURE_2D,TEX[merem?1:0]); gl.uniform1f(U.b,Math.sin(t*.0016)); gl.uniform2f(U.m,emx+Math.sin(t*.0009)*.45,emy); tarik(); gl.uniform2f(U.p,GP[0],GP[1]); gl.uniform2f(U.d,D[0],D[1]); gl.uniform1f(U.n,Math.sin(Math.min(nod,1)*Math.PI)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
+function drawGL(t){ if(!gl) return; gl.bindTexture(gl.TEXTURE_2D,TEX[merem?1:0]); gl.uniform1f(U.b,Math.sin(t*.0016)); gl.uniform2f(U.m,emx+Math.sin(t*.0009)*.45,emy); tarik(); gl.uniform2f(U.p,GP[0],GP[1]); gl.uniform2f(U.d,D[0],D[1]); gl.uniform2f(U.o,LIRIK[0],LIRIK[1]); gl.uniform1f(U.c,kunyah(t)); gl.uniform1f(U.n,Math.sin(Math.min(nod,1)*Math.PI)); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); }
 /* ---------- pipi karet: tarik wajah, lepas, lalu membal ---------- */
 let GP=[.5,.18], D=[0,0], V=[0,0], G=null, ditarik=false;
 function tarik(){ if(G) return; for(const i of [0,1]){ V[i]=(V[i]-D[i]*.18)*.82; D[i]+=V[i]; } }
@@ -1063,6 +1101,55 @@ document.fonts.ready.then(()=>{ resize(); if(FLOW) fitLaptop(); }); requestAnima
 if(FLOW){ let l=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==l){ l=innerWidth; setTimeout(fitLaptop,200); } }); }
 
 /* ---------- CV ---------- */
+/* ---------- lirikan, permen karet, sertifikat ---------- */
+let LIRIK=[0,0], MATA=[0,0];
+for(const n of ['pointermove','pointerdown']) addEventListener(n,e=>{ const r=figure.getBoundingClientRect(), k=v=>Math.max(-1,Math.min(1,v));
+  MATA=[k((e.clientX-r.left-r.width*.52)/(innerWidth*.35))*.006, k((e.clientY-r.top-r.height*.14)/(innerHeight*.4))*.0025]; },{passive:true});
+const gelembung=document.createElement('i'); gelembung.className='bubble'; figure.appendChild(gelembung);
+function kunyah(t){ LIRIK=LIRIK.map((v,i)=>v+(MATA[i]-v)*.12);
+  const s=(t/1000)%14, tiup=s>8&&s<11.5;
+  gelembung.classList.toggle('pop',s>=11.5&&s<11.8);
+  if(tiup) gelembung.style.transform=`translate(-50%,-50%) scale(${.15+.85*(s-8)/3.5})`; else if(s<11.5||s>=11.8) gelembung.style.transform='';
+  if(G) gelembung.style.transform='';
+  return (s>3&&s<7.5)||s>12 ? Math.abs(Math.sin(t/190)) : tiup ? .7 : 0; }
+{ const KAT=['Academic','Organization','Competition','Training & Workshop','Other'], el=id=>document.getElementById(id), form=el('cForm'), F=form.querySelector('form'), view=el('cView'), diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const opsi=(s,a,semua)=>{ const v=s.value; s.innerHTML=(semua?`<option value="">${semua}</option>`:'')+a.map(x=>`<option>${esc(x)}</option>`).join(''); if(a.map(String).includes(v)) s.value=v; };
+  let list=[], idx=0, edit=null, asal=null;
+  const isi=c=>c.src.startsWith('data:application/pdf')?'<span class="pdf">PDF</span>':`<img loading="lazy" src="${esc(c.src)}" alt="${esc(c.judul)}">`;
+  function gambar(){ const all=DATA.certs||[];
+    opsi(el('fK'),KAT,'Semua kategori'); opsi(el('fT'),[...new Set(all.map(c=>c.tahun))].sort().reverse(),'Semua tahun');
+    list=all.filter(c=>(!el('fK').value||c.kat===el('fK').value)&&(!el('fT').value||String(c.tahun)===el('fT').value));
+    el('cInfo').textContent=list.length?'':'Belum ada sertifikat.';
+    el('gal').innerHTML=list.map((c,i)=>`<article class="tilt"><button type="button" data-i="${i}">${isi(c)}<b>${esc(c.judul)}</b><br><small>${esc(c.org)} · ${esc(c.tahun)} · ${esc(c.kat)}</small></button>${PEMILIK?`<button type="button" class="own" data-e="${i}">Edit</button><button type="button" class="own" data-h="${i}">Hapus</button>`:''}</article>`).join(''); }
+  async function tulis(certs){ const lama=DATA.certs; DATA.certs=certs; DATA.versi=Date.now();
+    try{ await idb(DATA); }catch(e){ DATA.certs=lama; throw e; } gambar(); }
+  function buka(c){ edit=c; F.reset(); opsi(F.kat,KAT); if(c) for(const k of ['judul','org','tahun','kat']) F[k].value=c[k]; F.querySelector('.err').textContent=''; form.showModal(); }
+  async function file(f){ if(!/^(image\/(jpeg|png)|application\/pdf)$/.test(f.type)) throw 'Hanya JPG, PNG, atau PDF.';
+    if(f.type==='application/pdf'){ if(f.size>2e6) throw 'PDF maksimal 2 MB.'; return new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(f);}); }
+    const b=await createImageBitmap(f), s=Math.min(1,1600/Math.max(b.width,b.height)), k=document.createElement('canvas'); k.width=b.width*s; k.height=b.height*s;
+    const x=k.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,k.width,k.height); x.drawImage(b,0,0,k.width,k.height); return k.toDataURL('image/jpeg',.82); }
+  F.onsubmit=async e=>{ if(e.submitter.value!=='ok') return; e.preventDefault();
+    try{ const f=F.f.files[0]; if(!f&&!edit) throw 'Pilih file dulu.';
+      const c={judul:F.judul.value,org:F.org.value,tahun:F.tahun.value,kat:F.kat.value,src:f?await file(f):edit.src};
+      const a=DATA.certs||[]; await tulis(edit?a.map(x=>x===edit?c:x):[c,...a]); form.close();
+    }catch(er){ F.querySelector('.err').textContent=typeof er==='string'?er:'Gagal menyimpan.'; } };
+  const terbang=balik=>{ if(diam||!asal) return null; const a=asal.getBoundingClientRect(), b=view.getBoundingClientRect();
+    const kecil={transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`,opacity:.3}, besar={transform:'none',opacity:1};
+    return view.animate(balik?[besar,kecil]:[kecil,besar],{duration:380,easing:'ease'}); };
+  function tampil(i){ idx=(i+list.length)%list.length; const c=list[idx];
+    el('cBig').innerHTML=c.src.startsWith('data:application/pdf')?`<iframe title="${esc(c.judul)}" src="${esc(c.src)}"></iframe><a style="color:var(--lime)" download="sertifikat.pdf" href="${esc(c.src)}">Unduh PDF</a>`:isi(c);
+    el('cCap').textContent=`${c.judul} · ${c.org} · ${c.tahun}`; }
+  const tutup=()=>{ asal=el('gal').querySelector(`[data-i="${idx}"]`); const a=terbang(true); a?a.onfinish=()=>view.close():view.close(); };
+  el('gal').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const {i,e:ed,h}=b.dataset;
+    if(ed!==undefined) buka(list[ed]); else if(h!==undefined){ if(b.textContent==='Hapus') b.textContent='Yakin hapus?'; else tulis(DATA.certs.filter(x=>x!==list[h])); }
+    else{ asal=b; tampil(+i); view.showModal(); terbang(false); } };
+  el('cClose').onclick=tutup; view.addEventListener('cancel',e=>{ e.preventDefault(); tutup(); });
+  el('cPrev').onclick=()=>tampil(idx-1); el('cNext').onclick=()=>tampil(idx+1);
+  el('fK').onchange=el('fT').onchange=gambar; el('cAdd').hidden=!PEMILIK; el('cAdd').onclick=()=>buka(null); gambar();
+  if(!diam) document.querySelector('.xs').addEventListener('pointermove',e=>{ const c=e.target.closest('.tilt'); if(!c||e.pointerType==='touch') return; const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    c.style.cssText=`--x:${x*100}%;--y:${y*100}%;transform:perspective(700px) translateY(-4px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*8}deg)`; c.onpointerleave=()=>c.style.cssText=''; });
+}
 $('cvBtn').onclick=()=>{ if(!DATA.cv){ $('cvNote').textContent=PEMILIK?'CV belum tersedia.':'CV belum tersedia.'; return; }
   const a=document.createElement('a'); a.href=DATA.cv.data; a.download=DATA.cv.name; document.body.appendChild(a); a.click(); a.remove(); };
 
